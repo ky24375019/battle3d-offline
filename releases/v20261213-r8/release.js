@@ -1,1 +1,0 @@
-self.Battle3DRelease = {"id":"v20261213-r8","salt":"pmzMMS0y06YEgkafc/7UTg==","iterations":600000,"check":"9i1TuNvGrkRgIs9vQpcQBsX3h3jHMMeVmCa3szMwfVRwPj1O","game":{"loader":"battle3d.loader.js","data":"battle3d.data.unityweb","framework":"battle3d.framework.js.unityweb","wasm":"battle3d.wasm.unityweb"}};
