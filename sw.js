@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261217-phase2-duel-heirloom-r1/';
+const shellRoot = './releases/v20261217-phase2-wallfix-r2/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
