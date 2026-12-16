@@ -1,1 +1,0 @@
-self.Battle3DRelease = {"id":"v20261216-owariwalk-r6","salt":"pmzMMS0y06YEgkafc/7UTg==","iterations":600000,"check":"hetB0/eQSnW5arhkG3k8n1FgD7wwKPNSXTEpZNoNXo9WYi3q","game":{"loader":"battle3d.loader.js","data":"battle3d.data.unityweb","framework":"battle3d.framework.js.unityweb","wasm":"battle3d.wasm.unityweb"}};

@@ -1,0 +1,1 @@
+self.Battle3DRelease = {"id":"v20261216-grandpolish-r4","salt":"pmzMMS0y06YEgkafc/7UTg==","iterations":600000,"check":"5fGYoRX9UF9CQXnvuEPrGz9Tus41wuNlAOlSai7uMifcRZUS","game":{"loader":"battle3d.loader.js","data":"battle3d.data.unityweb","framework":"battle3d.framework.js.unityweb","wasm":"battle3d.wasm.unityweb"}};
