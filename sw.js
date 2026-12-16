@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261216-owariwalk-r6/';
+const shellRoot = './releases/v20261216-owariwalk-r7/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
