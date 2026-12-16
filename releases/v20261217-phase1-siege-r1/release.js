@@ -1,0 +1,1 @@
+self.Battle3DRelease = {"id":"v20261217-phase1-siege-r1","salt":"pmzMMS0y06YEgkafc/7UTg==","iterations":600000,"check":"3kOKFyvrwiC9laMHVd66nR4VOMcKWWg+M7PUgiNmJz2qdWLw","game":{"loader":"battle3d.loader.js","data":"battle3d.data.unityweb","framework":"battle3d.framework.js.unityweb","wasm":"battle3d.wasm.unityweb"}};

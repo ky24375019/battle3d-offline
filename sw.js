@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261216-grandpolish-r4/';
+const shellRoot = './releases/v20261217-phase1-siege-r1/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
