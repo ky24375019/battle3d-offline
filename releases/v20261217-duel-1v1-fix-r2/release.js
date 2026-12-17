@@ -1,0 +1,1 @@
+self.Battle3DRelease = {"id":"v20261217-duel-1v1-fix-r2","salt":"pmzMMS0y06YEgkafc/7UTg==","iterations":600000,"check":"/YyqR9Or7AkSAhFbSC33vm86IMYE5mp0hQlmmYgc/elKDfJr","game":{"loader":"battle3d.loader.js","data":"battle3d.data.unityweb","framework":"battle3d.framework.js.unityweb","wasm":"battle3d.wasm.unityweb"}};
