@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261219-owari-defense-r5/';
+const shellRoot = './releases/v20261219-realm-launch-r6/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
