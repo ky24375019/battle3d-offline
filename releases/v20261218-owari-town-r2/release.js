@@ -1,0 +1,1 @@
+self.Battle3DRelease = {"id":"v20261218-owari-town-r2","salt":"pmzMMS0y06YEgkafc/7UTg==","iterations":600000,"check":"0Ht9nsGZZVtmVNiTb47YqcxP/9w735M1H1u5C5aO6ASAoFYR","game":{"loader":"battle3d.loader.js","data":"battle3d.data.unityweb","framework":"battle3d.framework.js.unityweb","wasm":"battle3d.wasm.unityweb"}};

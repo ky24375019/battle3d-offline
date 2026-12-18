@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261218-owari-art-r1/';
+const shellRoot = './releases/v20261218-owari-town-r2/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
