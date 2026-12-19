@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261219-realm-launch-r6/';
+const shellRoot = './releases/v20261219-ranged-cover-r7/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
