@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261219-ranged-cover-r7/';
+const shellRoot = './releases/v20261222-visual-r8/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
