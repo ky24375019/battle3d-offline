@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#121416">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./releases/v20261223-warlords-r11/style.css">
+  <link rel="stylesheet" href="./releases/v20261223-warlords-r12/style.css">
   <title>戦国合戦 3D</title>
 </head>
 <body>
   <canvas id="game" tabindex="-1" aria-label="戦国合戦 3D"></canvas>
   <main id="loading">
     <h1>戦国合戦 3D</h1>
+    <small id="version"></small>
     <form id="unlock" hidden>
       <label for="password">初回ダウンロード用パスワード</label>
       <input id="password" type="password" autocomplete="current-password" autocapitalize="off" required>
@@ -22,10 +23,11 @@
     <progress id="progress" max="1" hidden aria-label="読み込みの進み具合"></progress>
     <button id="retry" type="button" hidden>再試行</button>
   </main>
+  <div id="note" role="status" hidden></div>
   <button id="update" type="button" hidden>更新を適用して再起動</button>
   <aside id="rotate">横画面でプレイできます</aside>
-  <script src="./releases/v20261223-warlords-r11/release.js"></script>
-  <script src="./releases/v20261223-warlords-r11/vault.js"></script>
-  <script src="./releases/v20261223-warlords-r11/game.js"></script>
+  <script src="./releases/v20261223-warlords-r12/release.js"></script>
+  <script src="./releases/v20261223-warlords-r12/vault.js"></script>
+  <script src="./releases/v20261223-warlords-r12/game.js"></script>
 </body>
 </html>

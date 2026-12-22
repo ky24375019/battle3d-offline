@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261223-warlords-r11/';
+const shellRoot = './releases/v20261223-warlords-r12/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
@@ -16,7 +16,42 @@ function gameUrl(file) {
   return new URL(`./game/${release.id}/${file}`, self.registration.scope).href;
 }
 
-async function cacheGame(key, report) {
+/** 開いている画面へ、更新のダウンロードの進み具合を知らせる。 */
+async function announce(info) {
+  const pages = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  for (const page of pages) page.postMessage({ type: 'update', id: release.id, ...info });
+}
+
+/** 受け取った分を数えながら読む。途中で切れたら少し待ってやり直す。 */
+async function download(file, onBytes) {
+  const source = new URL(`./packages/${release.id}/${file}.enc`, self.registration.scope);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(source, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!onBytes || !response.body) return new Uint8Array(await response.arrayBuffer());
+      const reader = response.body.getReader();
+      const parts = [];
+      let size = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value);
+        size += value.length;
+        onBytes(size);
+      }
+      const whole = new Uint8Array(size);
+      let at = 0;
+      for (const part of parts) { whole.set(part, at); at += part.length; }
+      return whole;
+    } catch (error) {
+      if (attempt >= 2) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1500 * (attempt + 1)));
+    }
+  }
+}
+
+async function cacheGame(key, report, onBytes) {
   const cache = await caches.open(cacheName);
   let completed = 0;
   for (const [index, file] of files.entries()) {
@@ -29,10 +64,7 @@ async function cacheGame(key, report) {
     report?.(completed, files.length, 'download', file);
     let sealed;
     try {
-      const source = new URL(`./packages/${release.id}/${file}.enc`, self.registration.scope);
-      const response = await fetch(source, { cache: 'no-store' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      sealed = new Uint8Array(await response.arrayBuffer());
+      sealed = await download(file, onBytes && (size => onBytes(file, size)));
     } catch (e) {
       throw Object.assign(new Error(`download:${file}`), { stage: 'download', file, done: completed, total: files.length, detail: String(e?.message || e) });
     }
@@ -58,8 +90,8 @@ async function cacheGame(key, report) {
   await cache.put(readyMarker, new Response('ready'));
 }
 
-function prepare(key, report) {
-  if (!preparation) preparation = cacheGame(key, report).finally(() => { preparation = null; });
+function prepare(key, report, onBytes) {
+  if (!preparation) preparation = cacheGame(key, report, onBytes).finally(() => { preparation = null; });
   return preparation;
 }
 
@@ -69,8 +101,26 @@ self.addEventListener('install', event => {
     await cache.addAll(shell.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })));
     const key = await Battle3DVault.readKey();
     if (key) {
-      if (!await Battle3DVault.acceptsKey(key, release)) throw new Error('Game key changed');
-      await prepare(key);
+      try {
+        announce({ percent: 0 });
+        if (!await Battle3DVault.acceptsKey(key, release)) throw Object.assign(new Error('Game key changed'), { stage: 'key' });
+        const sizes = release.sizes || {};
+        const total = files.reduce((sum, file) => sum + (sizes[file] || 1), 0);
+        const got = {};
+        let shown = 0;
+        const show = () => {
+          const percent = Math.min(99, Math.floor(files.reduce((sum, file) => sum + (got[file] || 0), 0) / total * 100));
+          if (percent > shown) { shown = percent; announce({ percent }); }
+        };
+        await prepare(key, (done, count, stage, file) => {
+          if (stage === 'cached') { got[file] = sizes[file] || 1; show(); }
+        }, (file, size) => {
+          if (sizes[file]) { got[file] = Math.min(size, sizes[file]); show(); }
+        });
+      } catch (error) {
+        await announce({ failed: true, stage: error?.stage || 'unknown', detail: String(error?.detail || error?.message || '').slice(0, 80) });
+        throw error;
+      }
     }
   })());
 });
