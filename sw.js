@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261223-warlords-r12/';
+const shellRoot = './releases/v20261223-osaka-r14/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
