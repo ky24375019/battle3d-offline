@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261224-siege-lanes-r19/';
+const shellRoot = './releases/v20261224-duel-r20/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
