@@ -1,1 +1,0 @@
-self.Battle3DRelease = {"id":"v20261219-ranged-cover-r7","salt":"pmzMMS0y06YEgkafc/7UTg==","iterations":600000,"check":"tQpinQPwK49tgSAC9No0xrq3C1OrYy3iDcXx8YF7dxXCgg68","game":{"loader":"battle3d.loader.js","data":"battle3d.data.unityweb","framework":"battle3d.framework.js.unityweb","wasm":"battle3d.wasm.unityweb"}};
