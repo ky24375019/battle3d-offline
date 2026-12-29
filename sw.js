@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261229-epithet-r29/';
+const shellRoot = './releases/v20261229-keshin-r30/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
