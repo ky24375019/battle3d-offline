@@ -1,4 +1,4 @@
-const shellRoot = './releases/v20261230-heat-r35/';
+const shellRoot = './releases/v20270101-key-r36/';
 importScripts(`${shellRoot}release.js`, `${shellRoot}vault.js`);
 
 const release = self.Battle3DRelease;
@@ -103,7 +103,11 @@ self.addEventListener('install', event => {
     if (key) {
       try {
         announce({ percent: 0 });
-        if (!await Battle3DVault.acceptsKey(key, release)) throw Object.assign(new Error('Game key changed'), { stage: 'key' });
+        if (!await Battle3DVault.acceptsKey(key, release)) {
+          // パスワードが変わった版。ここで止めると更新できなくなるので、入れるだけ入れて、開いた時に入力してもらう。
+          await announce({ percent: 0, needsPassword: true });
+          return;
+        }
         const sizes = release.sizes || {};
         const total = files.reduce((sum, file) => sum + (sizes[file] || 1), 0);
         const got = {};
